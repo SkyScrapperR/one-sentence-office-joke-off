@@ -4,14 +4,20 @@
 Writes one original office-life joke in a single sentence to
 $MAKEFUN_OUTPUT_DIR/entry.txt (fallback: /output/entry.txt).
 Stdlib only, no network, fully deterministic.
+
+The joke: the boss's mouse-tracking surveillance backfires -- the
+employee tapes the mouse to a ceiling fan and becomes, on paper, the
+most productive person in the building. A bigger absurd leap and a
+fresher premise than the old "we're a family / inheritance" line, with
+the payoff landing on the last words.
 """
 
 import os
 import sys
 
 JOKE = (
-    "My boss said we're a family, so I asked for my inheritance "
-    "and he's never said it since."
+    "My boss tracks my mouse movements, so I taped the mouse to the "
+    "ceiling fan and now I'm the most productive employee in the building."
 )
 
 MAX_LEN = 199
@@ -30,6 +36,9 @@ def main() -> int:
         return 1
     if "\n" in JOKE or "\r" in JOKE:
         print("joke must be a single line", file=sys.stderr)
+        return 1
+    if "  " in JOKE:
+        print("joke must not contain double spaces", file=sys.stderr)
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
